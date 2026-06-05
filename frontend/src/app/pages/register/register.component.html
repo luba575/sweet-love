@@ -1,0 +1,105 @@
+<section class="form-page">
+  <div class="form-card">
+    <header>
+      <p class="eyebrow">Nuevo empleado</p>
+      <h1>Crear cuenta</h1>
+      <p class="subtitle">Registra tu acceso al sistema de Sweet Love.</p>
+    </header>
+
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()">
+      <label class="label" for="nombre">Nombre completo</label>
+      <input
+        class="input"
+        id="nombre"
+        type="text"
+        formControlName="nombre"
+        placeholder="Tu nombre completo"
+        autocomplete="name"
+      />
+
+      <label class="label" for="usuario">Nombre de usuario</label>
+      <input
+        class="input"
+        id="usuario"
+        type="text"
+        formControlName="usuario"
+        placeholder="Ej: vendedor01"
+        autocomplete="username"
+      />
+
+      <label class="label" for="contrasena">Contraseña</label>
+      <input
+        class="input"
+        id="contrasena"
+        type="password"
+        formControlName="contrasena"
+        placeholder="Mínimo 6 caracteres"
+        autocomplete="new-password"
+      />
+
+      <label class="label" for="rol">Rol</label>
+      <select class="select" id="rol" formControlName="rol">
+        <option value="" disabled>Selecciona un rol</option>
+        <option value="vendedor">Vendedor</option>
+        <option value="administrador">Administrador</option>
+      </select>
+
+      <label class="label" for="telefono">
+        Teléfono <span class="input-optional">(opcional)</span>
+      </label>
+      <input
+        class="input"
+        id="telefono"
+        type="tel"
+        formControlName="telefono"
+        placeholder="Ej: 5551234567"
+        autocomplete="tel"
+      />
+
+      <button
+        class="btn primary"
+        type="submit"
+        [disabled]="form.invalid || status.state === 'loading'"
+      >
+        {{ status.state === 'loading' ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </button>
+
+      @if (status.message) {
+        <div
+          class="status"
+          [class.success]="status.state === 'success'"
+          [class.error]="status.state === 'error'"
+        >
+          {{ status.message }}
+        </div>
+      }
+    </form>
+
+    <p class="hint">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Iniciar sesión</a>
+    </p>
+  </div>
+
+  <aside class="info-card">
+    <h2>Sistema Sweet Love</h2>
+    <p>
+      Plataforma de gestión para la repostería. Registra tu cuenta y
+      accede según tu rol asignado.
+    </p>
+    <div class="info-list">
+      <div class="info-item">
+        <p class="info-title">Pasteles y bebidas</p>
+        <p class="info-note">Registra todo el catálogo de productos con precio, stock y categoría.</p>
+      </div>
+      <div class="info-item">
+        <p class="info-title">Inventario en tiempo real</p>
+        <p class="info-note">El stock se actualiza automáticamente con cada venta registrada.</p>
+      </div>
+      <div class="info-item">
+        <p class="info-title">Historial de ventas</p>
+        <p class="info-note">Consulta el desempeño del negocio y los productos más vendidos.</p>
+      </div>
+    </div>
+  </aside>
+</section>

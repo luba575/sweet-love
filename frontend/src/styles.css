@@ -1,0 +1,105 @@
+:root {
+	--rose:       #D4637A;
+	--rose-deep:  #B5435E;
+	--rose-soft:  #F4B8C8;
+	--rose-bg:    #FDE8EE;
+	--rose-card:  #FCF0F4;
+	--card:       #FFFFFF;
+	--ink:        #3D1525;
+	--ink-soft:   #6B3848;
+	--muted:      #9E7080;
+	--border:     #F0D0DA;
+	--line:       #F0D0DA;
+	--success-bg: #D9F0E7;
+	--success-bd: #8EC9AD;
+	--error-bg:   #FFE9EE;
+	--error-bd:   #F4B8C8;
+	--shadow:     0 22px 40px rgba(180, 67, 94, 0.12);
+	--shadow-soft:0 14px 30px rgba(180, 67, 94, 0.10);
+	--font-body:  "Nunito", "Trebuchet MS", sans-serif;
+	--font-brand: "Dancing Script", cursive;
+	--radius-lg:  24px;
+	--radius-md:  16px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	color: var(--ink);
+	min-height: 100vh;
+	background:
+		radial-gradient(circle at 10% 20%, rgba(244, 184, 200, 0.45), transparent 50%),
+		radial-gradient(circle at 88% 5%,  rgba(244, 184, 200, 0.3),  transparent 45%),
+		linear-gradient(135deg, #fff6f9 0%, #fde8ee 100%);
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button {
+	font-family: inherit;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	padding: 0.8rem 1.6rem;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	font-weight: 700;
+	font-family: var(--font-body);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	cursor: pointer;
+}
+
+.btn.primary {
+	background: var(--rose);
+	color: #fff;
+	box-shadow: 0 10px 24px rgba(180, 67, 94, 0.30);
+}
+
+.btn.primary:hover {
+	background: var(--rose-deep);
+	transform: translateY(-2px);
+	box-shadow: 0 14px 28px rgba(180, 67, 94, 0.38);
+}
+
+.btn.ghost {
+	background: rgba(255, 255, 255, 0.8);
+	border-color: var(--border);
+	color: var(--ink);
+}
+
+.btn.ghost:hover {
+	background: #fff;
+	border-color: var(--rose-soft);
+}
+
+.btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+	box-shadow: none;
+	transform: none;
+}
+
+.reveal {
+	opacity: 0;
+	animation: rise 0.8s ease forwards;
+}
+
+@keyframes rise {
+	from { opacity: 0; transform: translateY(16px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal { animation: none; opacity: 1; }
+}

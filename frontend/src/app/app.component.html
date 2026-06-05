@@ -1,0 +1,25 @@
+<div class="app-shell">
+  <header class="app-header">
+    <a class="brand" routerLink="/">Sweet Love</a>
+    <nav class="nav">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >Inicio</a>
+      <a routerLink="/register" routerLinkActive="active">Registrarse</a>
+      <a routerLink="/login" routerLinkActive="active">Iniciar sesión</a>
+    </nav>
+    <a class="btn primary" routerLink="/login">Acceder al sistema</a>
+  </header>
+
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    <span class="footer-brand">Sweet Love</span>
+    <span>Sistema de gestión © 2026</span>
+    <span>Ventas · Inventario · Reportes</span>
+  </footer>
+</div>

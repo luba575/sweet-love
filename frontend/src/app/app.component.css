@@ -1,0 +1,94 @@
+.app-shell {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.app-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 1.2rem 4vw;
+	background: rgba(255, 255, 255, 0.82);
+	border-bottom: 1px solid var(--border);
+	backdrop-filter: blur(12px);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.brand {
+	font-family: var(--font-brand);
+	font-size: 1.6rem;
+	color: var(--rose);
+	letter-spacing: 0.02em;
+}
+
+.nav {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.nav a {
+	padding: 0.35rem 0.9rem;
+	border-radius: 999px;
+	color: var(--ink-soft);
+	border: 1px solid transparent;
+	font-size: 0.9rem;
+	font-weight: 600;
+	transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.nav a:hover {
+	background: var(--rose-card);
+	color: var(--rose);
+}
+
+.nav a.active {
+	background: var(--rose-soft);
+	color: var(--rose-deep);
+	border-color: var(--rose-soft);
+}
+
+.app-main {
+	width: min(1200px, 100%);
+	margin: 0 auto;
+	padding: 0 4vw 4rem;
+	flex: 1;
+}
+
+.app-footer {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.8rem 4vw;
+	color: var(--muted);
+	font-size: 0.85rem;
+	flex-wrap: wrap;
+	border-top: 1px solid var(--border);
+	background: rgba(255, 255, 255, 0.6);
+}
+
+.footer-brand {
+	font-family: var(--font-brand);
+	font-size: 1.1rem;
+	color: var(--rose);
+}
+
+@media (max-width: 720px) {
+	.app-header {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.nav {
+		justify-content: center;
+	}
+
+	.app-header .btn {
+		width: 100%;
+	}
+}
